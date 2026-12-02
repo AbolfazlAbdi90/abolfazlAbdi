@@ -61,6 +61,14 @@ const projects = [
     url: "https://dentistry-sigma-seven.vercel.app/",
     category: "Landing Page",
   },
+  {
+    id: 8,
+    title: "chafe-chii menu",
+    description:
+      "chafe-chii menu",
+    url: "https://cafechii-menu-five.vercel.app/",
+    category: "Landing Page",
+  },
 ];
 
 const Projects = () => {
