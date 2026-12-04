@@ -511,7 +511,6 @@ const Home: React.FC = () => {
             </h1>
 
             <div className="my-6 flex items-center justify-center gap-3 md:justify-start">
-              
               <span className="text-xs font-bold uppercase tracking-[4px] text-[#A17B5C]">
                 Front-End Developer
               </span>
@@ -544,7 +543,24 @@ const Home: React.FC = () => {
                   <path d="M21.5 3.5L3 11l6.5 2.2L18.5 7l-7 7.5v3.8l2.9-2.8 3.7 2.7c.5.3 1.1 0 1.3-.6l3.1-13.3c.2-.7-.4-1.2-1-.8z" />
                 </svg>
               </a>
-
+              {/* Phone */}
+              <a
+                href="tel:09106982402"
+                aria-label="Phone"
+                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E5D5C2] bg-[#FFFDF9] text-[#654936] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-yellow-300 hover:bg-yellow-300 hover:text-white hover:shadow-lg"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                >
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.8a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.84.58 2.8.7a2 2 0 011.73 2.03z" />
+                </svg>
+              </a>
               {/* WhatsApp */}
               <a
                 href="https://wa.me/989378546568"
