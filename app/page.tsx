@@ -1,11 +1,141 @@
 "use client";
+
 import React, { useEffect, useState, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import AboutMe from "./About/page";
 import AboutMeandTitle from "./Component/AboutMeandTitle";
 import Projects from "./Component/MyProject";
 import { sendTelegramMessage } from "./Services/telegram";
 import SpotifyPlayer from "./Component/SpotifyPlayer";
+
+const VENDO_STORAGE_KEY = "vendo-announcement-seen";
+
+const VendoAnnouncement = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    const hasSeenAnnouncement = localStorage.getItem(VENDO_STORAGE_KEY);
+
+    if (hasSeenAnnouncement) return;
+
+    const timer = window.setTimeout(() => {
+      setIsOpen(true);
+    }, 1000);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const closeModal = () => {
+    localStorage.setItem(VENDO_STORAGE_KEY, "true");
+    setIsOpen(false);
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#241710]/70 px-4 py-6 backdrop-blur-md"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={closeModal}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="vendo-title"
+            onClick={(event) => event.stopPropagation()}
+            initial={{ opacity: 0, y: 35, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 25, scale: 0.96 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="relative my-auto w-full max-w-lg overflow-hidden rounded-[32px] border border-[#E8D7C2] bg-[#FFFDF9] shadow-2xl"
+          >
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={closeModal}
+              aria-label="Close announcement"
+              className="absolute right-5 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/15 text-2xl text-white backdrop-blur-md transition hover:rotate-90 hover:bg-white hover:text-[#38251C]"
+            >
+              ×
+            </button>
+
+            {/* Modal Header */}
+            <div className="relative overflow-hidden bg-[#38251C] px-6 pb-10 pt-12 text-center text-white sm:px-10">
+              <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#A17B5C]/30 blur-3xl" />
+
+              <div className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-[#D8BFA6]/20 blur-3xl" />
+
+              <div className="relative">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-[#F1D8BB]">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-green-400" />
+                  NEW PROJECT
+                </span>
+
+                <motion.div
+                  initial={{ scale: 0.7, rotate: -12 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ delay: 0.15, duration: 0.5 }}
+                  className="mx-auto mt-7 flex h-20 w-20 items-center justify-center rounded-[26px] border border-white/20 bg-white/10 text-4xl font-black shadow-xl backdrop-blur"
+                >
+                  V
+                </motion.div>
+
+                <h2
+                  id="vendo-title"
+                  className="mt-5 text-4xl font-black tracking-tight sm:text-5xl"
+                >
+                  Vendo<span className="text-[#D8BFA6]">.</span>
+                </h2>
+
+                <p className="mt-3 text-sm leading-7 text-[#E8D7C2]">
+                  A new digital experience is here.
+                </p>
+              </div>
+            </div>
+
+            {/* Modal Content */}
+            <div className="px-6 py-7 text-center sm:px-10">
+              <span className="text-xs font-bold tracking-[3px] text-[#A17B5C]">
+                JUST LAUNCHED
+              </span>
+
+              <h3 className="mt-3 text-xl font-extrabold text-[#38251C] sm:text-2xl">
+                My New Project, Vendo, Is Live!
+              </h3>
+
+              <p className="mt-4 text-sm leading-8 text-[#78604E]">
+                One of my latest projects in the journey of building digital
+                products. Vendo is a platform designed to help businesses
+                establish a professional online presence and showcase their
+                services. I'd be happy if you take a look!
+              </p>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href="https://vendo-org.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl bg-[#38251C] px-6 py-3 text-center text-sm font-bold text-white transition hover:bg-[#51392B]"
+                >
+                  Explore Vendo
+                </a>
+
+                <button
+                  onClick={closeModal}
+                  className="rounded-xl border border-gray-200 bg-gray-100 px-6 py-3 text-sm font-semibold text-gray-600 transition hover:border-gray-300 hover:bg-gray-200 hover:text-gray-800"
+                >
+                  Maybe later
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
 
 const sentences: string[] = [
   "i love programing",
@@ -20,7 +150,6 @@ const Typewriter: React.FC = () => {
 
   useEffect(() => {
     const currentSentence = sentences[sentenceIndex];
-
     let timeout: ReturnType<typeof setTimeout>;
 
     if (!isDeleting && displayText.length < currentSentence.length) {
@@ -45,13 +174,13 @@ const Typewriter: React.FC = () => {
 
   return (
     <motion.p
-      className="mt-6 text-sm md:text-base text-black min-h-[1.5rem]"
+      className="mt-6 min-h-[1.5rem] text-sm text-black md:text-base"
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
     >
       {displayText}
-      <span className="inline-block ml-1 text-red-800 animate-blink">|</span>
+      <span className="ml-1 inline-block animate-blink text-red-800">|</span>
 
       <style jsx>{`
         @keyframes blink {
@@ -77,11 +206,9 @@ const AutumnLeaves: React.FC = () => {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-
     if (!canvas) return;
 
     const context = canvas.getContext("2d");
-
     if (!context) return;
 
     const ctx: CanvasRenderingContext2D = context;
@@ -121,28 +248,22 @@ const AutumnLeaves: React.FC = () => {
       constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-
         this.size = Math.random() * 9 + 7;
-
         this.speedY = Math.random() * 1.2 + 0.6;
-
         this.speedX = (Math.random() - 0.5) * 0.8;
-
         this.rotation = Math.random() * Math.PI * 2;
-
         this.rotationSpeed = (Math.random() - 0.5) * 0.04;
-
         this.swing = Math.random() * Math.PI * 2;
         this.swingSpeed = Math.random() * 0.02 + 0.01;
 
         const colors = [
-          "#FACC15", // زرد
-          "#EAB308", // زرد طلایی
-          "#F59E0B", // طلایی
-          "#D97706", // نارنجی
-          "#EA580C", // نارنجی تیره
-          "#DC2626", // قرمز
-          "#B91C1C", // قرمز تیره
+          "#FACC15",
+          "#EAB308",
+          "#F59E0B",
+          "#D97706",
+          "#EA580C",
+          "#DC2626",
+          "#B91C1C",
         ];
 
         this.color = colors[Math.floor(Math.random() * colors.length)];
@@ -150,11 +271,8 @@ const AutumnLeaves: React.FC = () => {
 
       update() {
         this.y += this.speedY;
-
         this.swing += this.swingSpeed;
-
         this.x += this.speedX + Math.sin(this.swing) * 0.5;
-
         this.rotation += this.rotationSpeed;
 
         if (this.y > height + this.size) {
@@ -162,85 +280,60 @@ const AutumnLeaves: React.FC = () => {
           this.x = Math.random() * width;
         }
 
-        if (this.x > width + this.size) {
-          this.x = -this.size;
-        }
-
-        if (this.x < -this.size) {
-          this.x = width + this.size;
-        }
+        if (this.x > width + this.size) this.x = -this.size;
+        if (this.x < -this.size) this.x = width + this.size;
       }
 
       draw() {
         ctx.save();
-
         ctx.translate(this.x, this.y);
-
         ctx.rotate(this.rotation);
 
         const s = this.size;
 
         ctx.beginPath();
-
         ctx.moveTo(0, -s);
-
         ctx.lineTo(s * 0.18, -s * 0.48);
         ctx.lineTo(s * 0.65, -s * 0.68);
-
         ctx.lineTo(s * 0.48, -s * 0.15);
         ctx.lineTo(s, -s * 0.05);
-
         ctx.lineTo(s * 0.42, s * 0.25);
         ctx.lineTo(s * 0.58, s * 0.72);
-
         ctx.lineTo(0, s * 0.48);
-
         ctx.lineTo(-s * 0.58, s * 0.72);
         ctx.lineTo(-s * 0.42, s * 0.25);
-
         ctx.lineTo(-s, -s * 0.05);
         ctx.lineTo(-s * 0.48, -s * 0.15);
-
         ctx.lineTo(-s * 0.65, -s * 0.68);
         ctx.lineTo(-s * 0.18, -s * 0.48);
-
         ctx.closePath();
 
         ctx.fillStyle = this.color;
         ctx.fill();
 
         ctx.beginPath();
-
         ctx.moveTo(0, s * 0.45);
         ctx.lineTo(0, s * 0.9);
-
         ctx.strokeStyle = "rgba(100, 60, 20, 0.7)";
         ctx.lineWidth = 1;
         ctx.stroke();
 
         ctx.beginPath();
-
         ctx.moveTo(0, s * 0.4);
         ctx.lineTo(0, -s * 0.7);
-
         ctx.strokeStyle = "rgba(120, 70, 20, 0.45)";
         ctx.lineWidth = 0.8;
         ctx.stroke();
 
         ctx.beginPath();
-
         ctx.moveTo(0, -s * 0.15);
         ctx.lineTo(s * 0.45, -s * 0.45);
-
         ctx.moveTo(0, -s * 0.15);
         ctx.lineTo(-s * 0.45, -s * 0.45);
-
         ctx.moveTo(0, s * 0.15);
         ctx.lineTo(s * 0.35, s * 0.05);
-
         ctx.moveTo(0, s * 0.15);
         ctx.lineTo(-s * 0.35, s * 0.05);
-
         ctx.strokeStyle = "rgba(120, 70, 20, 0.35)";
         ctx.lineWidth = 0.6;
         ctx.stroke();
@@ -251,7 +344,6 @@ const AutumnLeaves: React.FC = () => {
 
     function createLeaves(num: number) {
       leaves.length = 0;
-
       for (let i = 0; i < num; i++) {
         leaves.push(new Leaf());
       }
@@ -261,17 +353,14 @@ const AutumnLeaves: React.FC = () => {
 
     function animate() {
       ctx.clearRect(0, 0, width, height);
-
       leaves.forEach((leaf) => {
         leaf.update();
         leaf.draw();
       });
-
       animationId = requestAnimationFrame(animate);
     }
 
     createLeaves(70);
-
     animate();
 
     const handleResize = () => {
@@ -294,7 +383,6 @@ const AutumnLeaves: React.FC = () => {
         position: "fixed",
         top: 0,
         left: 0,
-
         pointerEvents: "none",
         zIndex: 50,
       }}
@@ -304,13 +392,17 @@ const AutumnLeaves: React.FC = () => {
 
 const Home: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+
   useEffect(() => {
     sendTelegramMessage(
       `🔔 بازدید جدید از Portfolio!\n\n🌐 سایت: Abolfazl Abdi\n🕐 زمان: ${new Date().toLocaleString()}`,
     );
   }, []);
+
   return (
     <>
+      <VendoAnnouncement />
+
       <header
         id="home"
         className="relative isolate min-h-[680px] overflow-hidden bg-[#F7F0E6] px-6 pb-20 pt-28 sm:px-10 md:min-h-[720px] md:px-16 md:pt-36"
@@ -453,11 +545,9 @@ const Home: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, ease: "easeOut" }}
           >
-            {/* Decorative Circle */}
             <div className="absolute -inset-5 rounded-full border border-[#C9A989]/60" />
             <div className="absolute -inset-10 rounded-full border border-[#DCC9B4]/40" />
 
-            {/* Image Background */}
             <div className="relative h-60 w-60 overflow-hidden rounded-full border-[7px] border-[#FFFDF9] bg-[#E8D7C2] shadow-2xl shadow-[#38251C]/20 sm:h-72 sm:w-72 lg:h-[360px] lg:w-[360px]">
               <img
                 src="/image/AboutMe/AboutMe.png"
@@ -468,7 +558,6 @@ const Home: React.FC = () => {
               <div className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-[#A17B5C]/20" />
             </div>
 
-            {/* Floating Badge */}
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
@@ -480,7 +569,6 @@ const Home: React.FC = () => {
               </span>
             </motion.div>
 
-            {/* Decorative Star */}
             <div className="absolute -left-5 top-8 text-3xl text-[#A17B5C]">
               ✦
             </div>
@@ -543,6 +631,7 @@ const Home: React.FC = () => {
                   <path d="M21.5 3.5L3 11l6.5 2.2L18.5 7l-7 7.5v3.8l2.9-2.8 3.7 2.7c.5.3 1.1 0 1.3-.6l3.1-13.3c.2-.7-.4-1.2-1-.8z" />
                 </svg>
               </a>
+
               {/* Phone */}
               <a
                 href="tel:09106982402"
@@ -561,6 +650,7 @@ const Home: React.FC = () => {
                   <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.8a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.84.58 2.8.7a2 2 0 011.73 2.03z" />
                 </svg>
               </a>
+
               {/* WhatsApp */}
               <a
                 href="https://wa.me/989378546568"
@@ -659,18 +749,20 @@ const Home: React.FC = () => {
       <div id="About">
         <AboutMe
           introText="I love being a developer!"
-          detailText="I'm a Front-End Developer focused on building modern, responsive, and high-performance web applications. I combine clean code, thoughtful design, and a user-centered approach to create digital experiences that are both functional and visually engaging.
+          detailText={`I'm a Front-End Developer focused on building modern, responsive, and high-performance web applications. I combine clean code, thoughtful design, and a user-centered approach to create digital experiences that are both functional and visually engaging.
 
 My expertise includes JavaScript, TypeScript, React, Next.js, Vue.js, and Tailwind CSS. I value scalable architecture, maintainable code, and efficient development practices, always aiming to deliver reliable and polished solutions.
 
 Beyond coding, I'm passionate about technology, product development, and startup ideas. I enjoy exploring new approaches, solving complex problems, and collaborating with others to transform ideas into meaningful digital products.
 
-I'm continuously expanding my technical knowledge with a clear goal: to become a well-rounded Full-Stack Developer capable of building complete, scalable, and impactful applications."
+I'm continuously expanding my technical knowledge with a clear goal: to become a well-rounded Full-Stack Developer capable of building complete, scalable, and impactful applications.`}
         />
       </div>
+
       {/* <AbalonTeam /> */}
 
       <AboutMeandTitle />
+
       <div id="Projects">
         <Projects />
       </div>
