@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -10,18 +9,90 @@ interface AboutMeProps {
 }
 
 const skills = [
-  { name: "HTML", percent: 90, category: "Frontend" },
-  { name: "CSS", percent: 85, category: "Frontend" },
-  { name: "JavaScript", percent: 80, category: "Language" },
-  { name: "Tailwind CSS", percent: 80, category: "Styling" },
-  { name: "React", percent: 85, category: "Framework" },
-  { name: "Next.js", percent: 75, category: "Framework" },
-  { name: "Node.js", percent: 70, category: "Backend" },
-  { name: "Vue.js", percent: 70, category: "Framework" },
-  { name: "TypeScript", percent: 65, category: "Language" },
-  { name: "GitHub", percent: 75, category: "Tools" },
-  { name: "GitLab", percent: 70, category: "Tools" },
-  { name: "Git", percent: 80, category: "Tools" },
+  {
+    name: "HTML",
+    category: "Frontend",
+    description: "Semantic markup and structuring modern web pages.",
+  },
+  {
+    name: "CSS",
+    category: "Frontend",
+    description: "Styling, layouts, animations, and responsive design.",
+  },
+  {
+    name: "JavaScript",
+    category: "Language",
+    description: "Core programming logic, DOM manipulation, and ES6+ features.",
+  },
+  {
+    name: "TypeScript",
+    category: "Language",
+    description: "Type-safe JavaScript for scalable and robust applications.",
+  },
+  {
+    name: "Tailwind CSS",
+    category: "Styling",
+    description:
+      "Utility-first CSS framework for rapid and clean UI development.",
+  },
+  {
+    name: "React",
+    category: "Framework",
+    description: "Building component-driven user interfaces and SPAs.",
+  },
+  {
+    name: "Next.js",
+    category: "Framework",
+    description: "Full-stack React framework with SSR, SSG, and routing.",
+  },
+  {
+    name: "Nuxt.js",
+    category: "Framework",
+    description:
+      "Intuitive Vue framework for universal and static applications.",
+  },
+  {
+    name: "Vue.js",
+    category: "Framework",
+    description:
+      "Progressive JavaScript framework for building reactive frontends.",
+  },
+  {
+    name: "Node.js",
+    category: "Backend",
+    description:
+      "Server-side JavaScript runtime for building APIs and services.",
+  },
+  {
+    name: "SQLite",
+    category: "Database",
+    description:
+      "Lightweight, file-based relational database for local and small apps.",
+  },
+  {
+    name: "Git",
+    category: "Tools",
+    description:
+      "Distributed version control system for tracking code changes.",
+  },
+  {
+    name: "GitHub",
+    category: "Tools",
+    description:
+      "Cloud-based code hosting, collaboration, and CI/CD workflows.",
+  },
+  {
+    name: "GitLab",
+    category: "Tools",
+    description:
+      "DevOps platform for source code management and deployment pipelines.",
+  },
+  {
+    name: "Docker",
+    category: "DevOps",
+    description:
+      "Containerization tool for consistent development and deployment.",
+  },
 ];
 
 const experiences = [
@@ -53,7 +124,6 @@ const AboutMe: React.FC<AboutMeProps> = ({ introText, detailText }) => {
       <div className="pointer-events-none absolute -right-52 top-[45%] h-[500px] w-[500px] rounded-full bg-[#bd8256]/10 blur-[130px]" />
 
       <div className="relative mx-auto max-w-7xl">
-
         {/* ================= ABOUT ================= */}
 
         <motion.div
@@ -132,12 +202,12 @@ const AboutMe: React.FC<AboutMeProps> = ({ introText, detailText }) => {
         {/* ================= SKILLS ================= */}
 
         <div className="mt-32 lg:mt-40">
-
+          {/* Header */}
           <motion.div
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} // کندتر و نرم‌تر
             className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"
           >
             <div>
@@ -151,7 +221,8 @@ const AboutMe: React.FC<AboutMeProps> = ({ introText, detailText }) => {
               <h2 className="text-4xl font-black tracking-tight sm:text-5xl">
                 Skills &
                 <span className="font-serif font-normal italic text-[#b77b51]">
-                  {" "}Technologies.
+                  {" "}
+                  Technologies.
                 </span>
               </h2>
             </div>
@@ -161,47 +232,57 @@ const AboutMe: React.FC<AboutMeProps> = ({ introText, detailText }) => {
             </p>
           </motion.div>
 
+          {/* Skills Grid */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {skills.map(({ name, percent, category }, index) => (
+            {skills.map(({ name, category, description }, index) => (
               <motion.div
                 key={name}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
-                  duration: 0.55,
-                  delay: (index % 6) * 0.07,
+                  duration: 0.8, // افزایش مدت زمان انیمیشن برای کند شدن حرکت ورود
+                  delay: (index % 6) * 0.12, // افزایش تاخیر بین کارت‌ها برای ریتم آرام‌تر
+                  ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group rounded-2xl border border-[#e9ded3] bg-white/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a76] hover:bg-white hover:shadow-[0_15px_35px_rgba(82,52,32,0.07)] sm:p-6"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#e9ded3] bg-gradient-to-b from-white/80 to-white/40 p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#b77b51]/60 hover:bg-white hover:shadow-[0_20px_40px_rgba(110,75,49,0.08)]"
               >
-                <div className="mb-6 flex items-center justify-between">
-                  <div>
-                    <p className="text-base font-bold text-[#44342a] transition-colors group-hover:text-[#a16e4b]">
-                      {name}
-                    </p>
-                    <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#ad9989]">
-                      {category}
-                    </p>
+                {/* Subtle background glow effect on hover */}
+                <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#b77b51]/5 transition-all duration-700 group-hover:scale-150 group-hover:bg-[#b77b51]/10" />
+
+                <div>
+                  <div className="relative z-10 flex items-center justify-between">
+                    <div>
+                      <p className="text-lg font-bold text-[#3a2d24] transition-colors group-hover:text-[#b77b51]">
+                        {name}
+                      </p>
+                      <span className="mt-2 inline-block rounded-full bg-[#f4eee7] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#8c6d53] transition-colors group-hover:bg-[#b77b51] group-hover:text-white">
+                        {category}
+                      </span>
+                    </div>
+
+                    {/* Decorative minimal icon/badge */}
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#eedece] bg-[#fcf9f6] text-[#b77b51] transition-all duration-500 group-hover:border-[#b77b51] group-hover:bg-[#b77b51] group-hover:text-white">
+                      <svg
+                        className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M7 17L17 7M17 7H7M17 7v10"
+                        />
+                      </svg>
+                    </div>
                   </div>
 
-                  <span className="font-serif text-2xl font-bold text-[#b77b51]">
-                    {percent}
-                    <span className="text-sm">%</span>
-                  </span>
-                </div>
-
-                <div className="h-[5px] overflow-hidden rounded-full bg-[#eee6de]">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${percent}%` }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 1.2,
-                      delay: 0.2 + (index % 6) * 0.07,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="h-full rounded-full bg-gradient-to-r from-[#a96d45] to-[#d5a77e]"
-                  />
+                  {/* Description text */}
+                  <p className="relative z-10 mt-4 text-xs leading-6 text-[#7a6b5e]">
+                    {description}
+                  </p>
                 </div>
               </motion.div>
             ))}
@@ -211,7 +292,6 @@ const AboutMe: React.FC<AboutMeProps> = ({ introText, detailText }) => {
         {/* ================= EXPERIENCE ================= */}
 
         <div className="mt-32 lg:mt-40">
-
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -263,7 +343,10 @@ const AboutMe: React.FC<AboutMeProps> = ({ introText, detailText }) => {
 
             <div className="space-y-8">
               {experiences.map(
-                ({ company, position, duration, status, logo, duties }, index) => (
+                (
+                  { company, position, duration, status, logo, duties },
+                  index,
+                ) => (
                   <motion.article
                     key={company}
                     initial={{ opacity: 0, x: 25 }}
@@ -276,12 +359,10 @@ const AboutMe: React.FC<AboutMeProps> = ({ introText, detailText }) => {
                     <div className="absolute left-[12px] top-10 z-10 hidden h-[15px] w-[15px] rounded-full border-[4px] border-[#b77b51] bg-[#faf7f2] shadow-[0_0_0_6px_rgba(183,123,81,0.10)] sm:block" />
 
                     <div className="group relative overflow-hidden rounded-[28px] border border-[#e8ddd2] bg-white/65 p-6 shadow-[0_10px_35px_rgba(70,45,29,0.035)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-[#c49a76] hover:shadow-[0_20px_50px_rgba(70,45,29,0.08)] sm:p-9 lg:p-11">
-
                       {/* Decorative Glow */}
                       <div className="pointer-events-none absolute -right-32 -top-32 h-72 w-72 rounded-full bg-[#c49a76]/10 blur-[90px] transition-all duration-700 group-hover:bg-[#c49a76]/20" />
 
                       <div className="relative">
-
                         {/* Card Top */}
                         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
                           <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#ad9989]">
@@ -295,7 +376,6 @@ const AboutMe: React.FC<AboutMeProps> = ({ introText, detailText }) => {
                         </div>
 
                         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-
                           {/* Company Info */}
                           <div className="flex flex-col justify-between gap-9">
                             <div className="flex items-center gap-5">
@@ -395,7 +475,7 @@ const AboutMe: React.FC<AboutMeProps> = ({ introText, detailText }) => {
                       <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-[#80583f] via-[#b77b51] to-[#e3c29e] transition-all duration-700 group-hover:w-full" />
                     </div>
                   </motion.article>
-                )
+                ),
               )}
             </div>
           </div>

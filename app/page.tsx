@@ -568,10 +568,6 @@ const Home: React.FC = () => {
                 Available for Work
               </span>
             </motion.div>
-
-            <div className="absolute -left-5 top-8 text-3xl text-[#A17B5C]">
-              ✦
-            </div>
           </motion.div>
 
           {/* Introduction */}
