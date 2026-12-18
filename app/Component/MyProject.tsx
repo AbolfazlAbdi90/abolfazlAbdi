@@ -75,6 +75,14 @@ const projects = [
     url: "https://vendo-org.vercel.app/",
     category: "Web Application",
   },
+  {
+  id: 10,
+  title: "Nakhl Fashion",
+  description:
+    "A modern fashion e-commerce website featuring an elegant product showcase, category-based browsing, product search, shopping cart, favorites, and a responsive user interface.",
+  url: "https://nakhl-fashion.vercel.app/",
+  category: "E-Commerce",
+},
 ];
 
 const Projects = () => {
