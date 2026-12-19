@@ -76,13 +76,21 @@ const projects = [
     category: "Web Application",
   },
   {
-  id: 10,
-  title: "Nakhl Fashion",
-  description:
-    "A modern fashion e-commerce website featuring an elegant product showcase, category-based browsing, product search, shopping cart, favorites, and a responsive user interface.",
-  url: "https://nakhl-fashion.vercel.app/",
-  category: "E-Commerce",
-},
+    id: 10,
+    title: "Nakhl Fashion",
+    description:
+      "A modern fashion e-commerce website featuring an elegant product showcase, category-based browsing, product search, shopping cart, favorites, and a responsive user interface.",
+    url: "https://nakhl-fashion.vercel.app/",
+    category: "E-Commerce",
+  },
+  {
+    id: 11,
+    title: "NORTHLINE",
+    description:
+      "A modern menswear e-commerce website focused on minimalist design, timeless fashion, and a seamless shopping experience.",
+    url: "https://northline-rosy-nine.vercel.app/",
+    category: "E-Commerce",
+  },
 ];
 
 const Projects = () => {
