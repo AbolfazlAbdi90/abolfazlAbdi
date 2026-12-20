@@ -18,6 +18,9 @@ export const metadata: Metadata = {
     default: "Abolfazl Abdi | Frontend Engineer",
     template: "%s | ابوالفضل عبدی",
   },
+  verification: {
+    google: "O3dZygoqo5jZrcareKJtjWi_MlTwbHbqRCrUjn6rlTM",
+  },
   description: "رزومه، نمونه‌کارها و راه‌های ارتباطی با ابوالفضل عبدی، توسعه‌دهنده وب.",
   keywords: ["ابوالفضل عبدی", "برنامه‌نویس وب", "توسعه دهنده", "Abolfazl Abdi", "Web Developer"],
   authors: [{ name: "Abolfazl Abdi", url: "https://www.abolfazl-abdi.ir" }],
