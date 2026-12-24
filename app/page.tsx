@@ -570,7 +570,6 @@ const Home: React.FC = () => {
             </motion.div>
           </motion.div>
 
-          {/* Introduction */}
           <motion.div
             className="w-full max-w-xl text-center md:text-left"
             initial={{ opacity: 0, x: 30 }}
